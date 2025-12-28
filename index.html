@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>诗歌占卜</title>
+  <style>
+    body{
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px;
+      line-height: 1.6;
+      color: #111;
+      background: #fff;
+    }
+    h1{ font-size: 28px; margin: 0 0 8px; }
+    .sub{ color:#666; margin: 0 0 28px; }
+    .card{
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 18px;
+      min-height: 120px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-size: 20px;
+    }
+    button{
+      font-size: 18px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:active{ transform: scale(0.98); }
+    .tip{ color:#888; margin-top: 14px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>诗歌占卜</h1>
+  <p class="sub">在心里默念你的问题，然后掷骰子。</p >
+
+  <button id="rollBtn">🎲 掷骰子</button>
+  <div class="card" id="result">（等待掷骰）</div>
+  <p class="tip">提示：别反复掷。第一下通常最准。</p >
+
+  <script>
+    const poems = [
+      "你以为是结束，其实是转向。",
+      "别急，答案正在形成。",
+      "风会停，但你不会一直站在原地。",
+      "你正在逃避的，可能正是你要走的方向。",
+      "今天不需要更用力，只需要更清醒。",
+      "你已经比昨天更接近真相了。",
+      "留白不是空缺，是给你上场的地方。",
+      "先把自己放稳，再谈远方。",
+      "这不是退步，是蓄力。",
+      "你要的不是肯定，而是行动的第一步。"
+    ];
+
+    const btn = document.getElementById("rollBtn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", () => {
+      const index = Math.floor(Math.random() * poems.length);
+      result.textContent = poems[index];
+    });
+  </script>
+</body>
+</html>
